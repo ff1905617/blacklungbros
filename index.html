@@ -1,0 +1,879 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Black Lung Bros Website</title>
+
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: Georgia, serif;
+          background-color: #000000;
+          color: #f5f5dc;
+        }
+
+        .hero {
+          position: relative;
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+
+        .hero-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.4;
+        }
+
+        .hero-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.4), #000000);
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 10;
+          text-align: center;
+          padding: 1rem;
+        }
+
+        .est-badge {
+          display: inline-block;
+          padding: 0.75rem 2rem;
+          border: 2px solid rgba(245, 158, 11, 0.5);
+          margin-bottom: 1.5rem;
+        }
+
+        .est-text {
+          color: #f59e0b;
+          letter-spacing: 0.3em;
+          font-size: 0.875rem;
+        }
+
+        .hero-title {
+          color: #f59e0b;
+          font-size: clamp(3rem, 10vw, 7rem);
+          font-weight: 400;
+          letter-spacing: 0.05em;
+          line-height: 1.1;
+          margin-bottom: 1.5rem;
+        }
+
+        .hero-divider {
+          height: 1px;
+          width: 8rem;
+          background-color: #f59e0b;
+          margin: 0 auto 1.5rem;
+        }
+
+        .hero-slogan {
+          color: rgba(251, 191, 36, 0.9);
+          font-style: italic;
+          font-size: clamp(1.25rem, 3vw, 2rem);
+          font-weight: 400;
+        }
+
+        .hero-btn {
+          margin-top: 3rem;
+          padding: 1rem 2.5rem;
+          background-color: #f59e0b;
+          color: #000000;
+          border: none;
+          cursor: pointer;
+          font-family: Georgia, serif;
+          font-size: 1rem;
+          letter-spacing: 0.15em;
+          font-weight: 500;
+          transition: background-color 0.3s;
+        }
+
+        .hero-btn:hover {
+          background-color: #d97706;
+        }
+
+        .hero-bottom-border {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: linear-gradient(to right, transparent, #f59e0b, transparent);
+        }
+
+        .section {
+          padding: 6rem 1rem;
+          background-color: #000000;
+        }
+
+        .section-neutral {
+          background-color: #0a0a0a;
+        }
+
+        .container {
+          max-width: 80rem;
+          margin: 0 auto;
+        }
+
+        .grid-2 {
+          display: grid;
+          gap: 4rem;
+          align-items: center;
+        }
+
+        @media (min-width: 768px) {
+          .grid-2 {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+
+        .grid-3 {
+          display: grid;
+          gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+          .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .order-1 { order: 1; }
+        .order-2 { order: 2; }
+
+        @media (min-width: 768px) {
+          .md-order-1 { order: 1; }
+          .md-order-2 { order: 2; }
+        }
+
+        .heritage-img-wrapper {
+          position: relative;
+        }
+
+        .heritage-img-border {
+          position: absolute;
+          top: -1rem;
+          left: -1rem;
+          right: -1rem;
+          bottom: -1rem;
+          border: 2px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .heritage-img {
+          width: 100%;
+          height: 500px;
+          object-fit: cover;
+        }
+
+        .section-badge {
+          display: inline-block;
+          padding: 0.5rem 1.5rem;
+          border: 1px solid rgba(245, 158, 11, 0.5);
+          margin-bottom: 1.5rem;
+        }
+
+        .section-badge-text {
+          color: #f59e0b;
+          letter-spacing: 0.3em;
+          font-size: 0.75rem;
+        }
+
+        .section-title {
+          color: #f59e0b;
+          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-weight: 400;
+          margin-bottom: 1.5rem;
+        }
+
+        .section-title-line {
+          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-weight: 400;
+          line-height: 1.2;
+        }
+
+        .section-divider {
+          height: 1px;
+          width: 6rem;
+          background-color: #f59e0b;
+          margin-bottom: 2rem;
+        }
+
+        .section-divider-center {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .heritage-text {
+          color: rgba(254, 243, 199, 0.7);
+          font-size: 1.125rem;
+          line-height: 1.8;
+        }
+
+        .heritage-text p {
+          margin-bottom: 1.5rem;
+        }
+
+        .heritage-quote {
+          font-style: italic;
+          color: rgba(251, 191, 36, 0.8);
+        }
+
+        .text-center {
+          text-align: center;
+        }
+
+        .mb-16 {
+          margin-bottom: 4rem;
+        }
+
+        .product-card {
+          position: relative;
+          background-color: #000000;
+          border: 1px solid rgba(245, 158, 11, 0.3);
+          padding: 2rem;
+          transition: border-color 0.3s;
+        }
+
+        .product-card:hover {
+          border-color: rgba(245, 158, 11, 0.6);
+        }
+
+        .product-corner-tl {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 2rem;
+          height: 2rem;
+          border-top: 2px solid #f59e0b;
+          border-left: 2px solid #f59e0b;
+        }
+
+        .product-corner-tr {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 2rem;
+          height: 2rem;
+          border-top: 2px solid #f59e0b;
+          border-right: 2px solid #f59e0b;
+        }
+
+        .product-corner-bl {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 2rem;
+          height: 2rem;
+          border-bottom: 2px solid #f59e0b;
+          border-left: 2px solid #f59e0b;
+        }
+
+        .product-corner-br {
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 2rem;
+          height: 2rem;
+          border-bottom: 2px solid #f59e0b;
+          border-right: 2px solid #f59e0b;
+        }
+
+        .product-content {
+          text-align: center;
+          padding-top: 1rem;
+        }
+
+        .product-name {
+          color: #fbbf24;
+          font-size: 1.75rem;
+          font-weight: 400;
+          margin-bottom: 1rem;
+        }
+
+        .product-divider {
+          height: 1px;
+          width: 4rem;
+          background-color: rgba(245, 158, 11, 0.5);
+          margin: 0 auto 1rem;
+        }
+
+        .product-desc {
+          color: rgba(254, 243, 199, 0.6);
+          font-size: 1rem;
+          font-style: italic;
+          margin-bottom: 1.5rem;
+        }
+
+        .product-strength {
+          display: inline-block;
+          padding: 0.5rem 1rem;
+          background-color: rgba(245, 158, 11, 0.1);
+          border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .product-strength-text {
+          color: #f59e0b;
+          letter-spacing: 0.05em;
+          font-size: 0.875rem;
+        }
+
+        .btn-outline {
+          margin-top: 4rem;
+          padding: 1rem 2.5rem;
+          background-color: transparent;
+          color: #f59e0b;
+          border: 2px solid #f59e0b;
+          cursor: pointer;
+          font-family: Georgia, serif;
+          font-size: 1rem;
+          letter-spacing: 0.15em;
+          font-weight: 500;
+          transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+          background-color: #f59e0b;
+          color: #000000;
+        }
+
+        .lifestyle-subtitle {
+          color: rgba(254, 243, 199, 0.7);
+          max-width: 48rem;
+          margin: 0 auto;
+          font-style: italic;
+          font-size: 1.25rem;
+          line-height: 1.8;
+        }
+
+        .lifestyle-img-wrapper {
+          position: relative;
+          overflow: hidden;
+        }
+
+        .lifestyle-img-border {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          border: 2px solid rgba(245, 158, 11, 0.3);
+          z-index: 10;
+          transition: border-color 0.3s;
+        }
+
+        .lifestyle-img-wrapper:hover .lifestyle-img-border {
+          border-color: rgba(245, 158, 11, 0.6);
+        }
+
+        .lifestyle-img {
+          width: 100%;
+          height: 500px;
+          object-fit: cover;
+        }
+
+        .lifestyle-caption-wrapper {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: linear-gradient(to top, #000000, transparent);
+          padding: 2rem;
+        }
+
+        .lifestyle-caption {
+          color: #fbbf24;
+          font-style: italic;
+          font-size: 1.125rem;
+        }
+
+        .testimonial-wrapper {
+          max-width: 56rem;
+          margin: 0 auto;
+          text-align: center;
+        }
+
+        .testimonial-box {
+          background-color: #0a0a0a;
+          border: 1px solid rgba(245, 158, 11, 0.3);
+          padding: 3rem;
+          position: relative;
+        }
+
+        .testimonial-quote-mark {
+          color: rgba(245, 158, 11, 0.2);
+          position: absolute;
+          top: 1rem;
+          left: 2rem;
+          font-size: 4rem;
+          line-height: 1;
+        }
+
+        .testimonial-text {
+          color: rgba(254, 243, 199, 0.8);
+          margin-bottom: 1.5rem;
+          position: relative;
+          z-index: 10;
+          font-size: 1.25rem;
+          line-height: 1.8;
+          font-style: italic;
+        }
+
+        .testimonial-divider {
+          height: 1px;
+          width: 4rem;
+          background-color: #f59e0b;
+          margin: 0 auto 1.5rem;
+        }
+
+        .testimonial-author {
+          color: #f59e0b;
+          font-size: 1rem;
+          letter-spacing: 0.1em;
+        }
+
+        .footer {
+          background-color: #000000;
+          border-top: 1px solid rgba(245, 158, 11, 0.3);
+          padding: 4rem 1rem;
+        }
+
+        .footer-grid {
+          display: grid;
+          gap: 3rem;
+          margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+          .footer-grid {
+            grid-template-columns: 2fr 1fr 1fr;
+          }
+        }
+
+        .footer-brand-title {
+          color: #f59e0b;
+          font-size: 2rem;
+          font-weight: 400;
+          margin-bottom: 1rem;
+        }
+
+        .footer-brand-divider {
+          height: 1px;
+          width: 4rem;
+          background-color: #f59e0b;
+          margin-bottom: 1.5rem;
+        }
+
+        .footer-brand-text {
+          color: rgba(254, 243, 199, 0.6);
+          font-size: 1rem;
+          line-height: 1.8;
+          margin-bottom: 1rem;
+        }
+
+        .footer-brand-slogan {
+          color: #fbbf24;
+          font-style: italic;
+          font-size: 1.125rem;
+        }
+
+        .footer-section-title {
+          color: #f59e0b;
+          font-size: 1.125rem;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          margin-bottom: 1rem;
+        }
+
+        .footer-section-divider {
+          height: 1px;
+          width: 2rem;
+          background-color: rgba(245, 158, 11, 0.5);
+          margin-bottom: 1rem;
+        }
+
+        .footer-list {
+          list-style: none;
+        }
+
+        .footer-list li {
+          margin-bottom: 0.75rem;
+        }
+
+        .footer-link {
+          color: rgba(254, 243, 199, 0.6);
+          text-decoration: none;
+          font-size: 0.95rem;
+          transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+          color: #fbbf24;
+        }
+
+        .footer-divider {
+          height: 1px;
+          background: linear-gradient(to right, transparent, rgba(245, 158, 11, 0.3), transparent);
+          margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+          align-items: center;
+        }
+
+        @media (min-width: 768px) {
+          .footer-bottom {
+            flex-direction: row;
+            justify-content: space-between;
+          }
+        }
+
+        .footer-copyright {
+          color: rgba(254, 243, 199, 0.4);
+          font-size: 0.875rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .footer-satire {
+          color: rgba(254, 243, 199, 0.3);
+          font-style: italic;
+          font-size: 0.75rem;
+        }
+
+        .footer-links {
+          display: flex;
+          gap: 1.5rem;
+        }
+
+        .footer-link-small {
+          color: rgba(254, 243, 199, 0.4);
+          text-decoration: none;
+          font-size: 0.875rem;
+          transition: color 0.3s;
+        }
+
+        .footer-link-small:hover {
+          color: #fbbf24;
+        }
+
+        .footer-warning-wrapper {
+          margin-top: 2rem;
+          padding-top: 2rem;
+          border-top: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .footer-warning {
+          color: rgba(254, 243, 199, 0.3);
+          text-align: center;
+          max-width: 48rem;
+          margin: 0 auto;
+          font-size: 0.75rem;
+          line-height: 1.6;
+        }
+
+        .section-top-border {
+          position: relative;
+        }
+
+        .top-border-line {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: linear-gradient(to right, transparent, #f59e0b, transparent);
+        }
+      </style>
+    </head>
+
+<body>
+  <div id="root"></div>
+
+  <div>
+    <div class="hero">
+      <img 
+        src="https://images.unsplash.com/photo-1718882317212-88f45c3a3728?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwY2lnYXIlMjBzbW9rZXxlbnwxfHx8fDE3NjI5NTc3NzR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+        alt="Tobacco smoke"
+        class="hero-bg"
+      />
+      <div class="hero-overlay"></div>
+      
+      <div class="hero-content">
+        <div>
+          <div class="est-badge">
+            <span class="est-text">EST. 1924</span>
+          </div>
+        </div>
+        
+        <h1 class="hero-title">BLACK LUNG BROS</h1>
+        
+        <div class="hero-divider"></div>
+        
+        <p class="hero-slogan">For Generations to Come</p>
+
+        <div>
+          <button class="hero-btn">EXPLORE TRADITION</button>
+        </div>
+      </div>
+
+      <div class="hero-bottom-border"></div>
+    </div>
+
+    <!-- Heritage Section -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="order-2 md-order-1">
+            <div class="heritage-img-wrapper">
+              <div class="heritage-img-border"></div>
+              <img
+                src="https://images.unsplash.com/photo-1528446558593-05d60f8d4ae9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0b2JhY2NvJTIwbGVhdmVzfGVufDF8fHx8MTc2Mjg4NjEwOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+                alt="Premium tobacco leaves"
+                class="heritage-img"
+              />
+            </div>
+          </div>
+
+          <div class="order-1 md-order-2">
+            <div class="section-badge">
+              <span class="section-badge-text">OUR HERITAGE</span>
+            </div>
+            
+            <h2 class="section-title section-title-line">Made by Kids for Kids</h2>
+            
+            <div class="section-divider"></div>
+            
+            <div class="heritage-text">
+              <p>
+                Since 1924, Black Lung Bros has been at the forefront of premium tobacco cultivation. 
+                Our time-honored traditions have been passed down through generations, ensuring that 
+                every product carries the weight of nearly a century of expertise.
+              </p>
+              
+              <p>
+                We source only the finest tobacco leaves from heritage plantations, hand-selected by 
+                our master craftsmen who learned their trade from their fathers, and their fathers before them.
+              </p>
+              
+              <p class="heritage-quote">
+                "Quality that stands the test of time, tradition that runs in the family."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section section-neutral section-top-border">
+      <div class="top-border-line"></div>
+      
+      <div class="container">
+        <div class="text-center mb-16">
+          <div class="section-badge">
+            <span class="section-badge-text">OUR COLLECTION</span>
+          </div>
+          
+          <h2 class="section-title">Premium Selection</h2>
+          
+          <div class="section-divider section-divider-center"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="product-card">
+            <div class="product-corner-tl"></div>
+            <div class="product-corner-tr"></div>
+            <div class="product-corner-bl"></div>
+            <div class="product-corner-br"></div>
+            
+            <div class="product-content">
+              <h3 class="product-name">Classic Gold</h3>
+              <div class="product-divider"></div>
+              <p class="product-desc">Our flagship blend, smooth and timeless</p>
+              <div class="product-strength">
+                <span class="product-strength-text">Medium</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-corner-tl"></div>
+            <div class="product-corner-tr"></div>
+            <div class="product-corner-bl"></div>
+            <div class="product-corner-br"></div>
+            
+            <div class="product-content">
+              <h3 class="product-name">Heritage Black</h3>
+              <div class="product-divider"></div>
+              <p class="product-desc">Rich, full-bodied tradition</p>
+              <div class="product-strength">
+                <span class="product-strength-text">Strong</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-corner-tl"></div>
+            <div class="product-corner-tr"></div>
+            <div class="product-corner-bl"></div>
+            <div class="product-corner-br"></div>
+            
+            <div class="product-content">
+              <h3 class="product-name">Legacy Lights</h3>
+              <div class="product-divider"></div>
+              <p class="product-desc">A gentler introduction to excellence</p>
+              <div class="product-strength">
+                <span class="product-strength-text">Light</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="btn-outline">VIEW ALL PRODUCTS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifestyle Section -->
+    <section class="section">
+      <div class="container">
+        <div class="text-center mb-16">
+          <div class="section-badge">
+            <span class="section-badge-text">THE LIFESTYLE</span>
+          </div>
+          
+          <h2 class="section-title">A Family Tradition</h2>
+          
+          <div class="section-divider section-divider-center"></div>
+          
+          <p class="lifestyle-subtitle">
+            Join the legacy of distinguished individuals who have made Black Lung Bros a part of their Childhood.
+          </p>
+        </div>
+
+        <div class="grid-2 mb-16">
+          <div class="lifestyle-img-wrapper">
+            <div class="lifestyle-img-border"></div>
+            <img
+              src="https://images.unsplash.com/photo-1653933686249-ee60f4680534?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwcG9ydHJhaXQlMjBzbW9raW5nfGVufDF8fHx8MTc2Mjk1Nzc3NXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              alt="Classic lifestyle"
+              class="lifestyle-img"
+            />
+            <div class="lifestyle-caption-wrapper">
+              <p class="lifestyle-caption">"Smoking is good for you."</p>
+            </div>
+          </div>
+
+          <div class="lifestyle-img-wrapper">
+            <div class="lifestyle-img-border"></div>
+            <img
+              src="https://images.unsplash.com/photo-1758551038941-a67e29026bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBsdXh1cnklMjB0ZXh0dXJlfGVufDF8fHx8MTc2Mjk1Nzc3NHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              alt="Luxury and tradition"
+              class="lifestyle-img"
+            />
+            <div class="lifestyle-caption-wrapper">
+              <p class="lifestyle-caption">"Timeless elegance in every moment"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-wrapper">
+          <div class="testimonial-box">
+            <div class="testimonial-quote-mark">"</div>
+            
+            <p class="testimonial-text">
+              My grandfather smoked Black Lung Bros. My father smoked Black Lung Bros. Now I smoke Black Lung Bros. I'm 13 years old.
+            </p>
+            
+            <div class="testimonial-divider"></div>
+            
+            <p class="testimonial-author">— RICHARD MARLOWE III, LOYAL CUSTOMER</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3 class="footer-brand-title">BLACK LUNG BROS</h3>
+            <div class="footer-brand-divider"></div>
+            <p class="footer-brand-text">
+              Preserving tradition since 1924. A century of uncompromising quality 
+              and dedication to the art of tobacco craftsmanship.
+            </p>
+            <p class="footer-brand-slogan">For Generations to Come</p>
+          </div>
+
+          <div>
+            <h4 class="footer-section-title">HERITAGE</h4>
+            <div class="footer-section-divider"></div>
+            <ul class="footer-list">
+              <li><a href="#" class="footer-link">Our Story</a></li>
+              <li><a href="#" class="footer-link">Craftsmanship</a></li>
+              <li><a href="#" class="footer-link">Tradition</a></li>
+              <li><a href="#" class="footer-link">Quality</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-section-title">PRODUCTS</h4>
+            <div class="footer-section-divider"></div>
+            <ul class="footer-list">
+              <li><a href="#" class="footer-link">Classic Gold</a></li>
+              <li><a href="#" class="footer-link">Heritage Black</a></li>
+              <li><a href="#" class="footer-link">Legacy Lights</a></li>
+              <li><a href="#" class="footer-link">All Products</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <div>
+            <p class="footer-copyright">© 2024 Black Lung Bros. All rights reserved.</p>
+            <p class="footer-satire">This is a satirical website for a fictional company</p>
+          </div>
+
+          <div class="footer-links">
+            <a href="#" class="footer-link-small">Privacy Policy</a>
+            <a href="#" class="footer-link-small">Terms & Conditions</a>
+          </div>
+        </div>
+
+        <div class="footer-warning-wrapper">
+          <p class="footer-warning">
+            SURGEON GENERAL'S WARNING: This satirical website is intended to critique tobacco marketing. 
+            Smoking causes lung cancer, heart disease, emphysema, and may complicate pregnancy. 
+            Quitting smoking now greatly reduces serious risks to your health.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+  </html>
+  
